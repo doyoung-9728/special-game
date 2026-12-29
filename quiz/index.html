@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="방 번호로 모여 그림을 그리고 맞히는 실시간 국어 퀴즈">
+<title>말그림 퀴즈</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b7f72'/%3E%3Cpath d='M7 22c5-14 7 6 11-5s5 2 7 1' fill='none' stroke='%23ffc928' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top"><b id="ttl">말그림 퀴즈</b><span id="info"></span><button id="snd" class="mini">소리 끄기</button><button id="out" class="mini" hidden>나가기</button></header>
+<div id="net" role="status" hidden></div>
+<main id="app"></main>
+<div id="say" role="status" aria-live="polite"></div>
+<script>
+window.addEventListener('error', function (e) {
+  if (!e.message || window.quizReady) return;
+  var f = (e.filename || '').split('/').pop();
+  document.getElementById('app').textContent = /questions|words/.test(f) ? 'data 폴더의 ' + f + ' 파일 ' + e.lineno + '번째 줄 근처에서 따옴표나 쉼표가 빠졌는지 확인해 주세요.' : '시작하지 못했어요. 크롬이나 엣지 최신 버전으로 다시 열어 주세요. (' + e.message + ')';
+});
+</script>
+<script src="../data/questions.js"></script>
+<script src="../data/words.js"></script>
+<script src="net.js"></script>
+<script src="quiz.js"></script>
+</body>
+</html>
