@@ -2599,7 +2599,7 @@ const list=(q,n,f)=>{const m=new Map;q=typeof q==='string'?q:'';for(let i=0;i+n<
 function take(g){if(!g||typeof g!=='object'||typeof g.t!=='number'||g.q===rx)return;rx=g.q;lost=0;const L=buf[buf.length-1];if(L&&(g.t<L.t-1))buf=[];else if(L&&g.t<=L.t)return;
  const o={...g};if(g.s!=='lobby'){if(!Array.isArray(g.p)||g.p.length!==2||!Array.isArray(g.h))return;o.E=list(g.e,8,q=>({nid:d2(q,0),t:Math.min(5,+q[2]||0),x:dP(q,3),y:dP(q,5),z:A64.indexOf(q[7])}));o.B=list(g.b,7,q=>({nid:d2(q,0),x:dP(q,2),y:dP(q,4),z:A64.indexOf(q[6])}));o.V=list(g.v,6,q=>({nid:d2(q,0),x:dP(q,2),y:dP(q,4)}));o.R=[];const z=typeof g.r==='string'?g.r:'';for(let i=0;i+4<=z.length;i+=4)o.R.push({x:dP(z,i),y:dP(z,i+2),t:0})}
  buf.push(o);if(buf.length>12)buf.shift()}
-const push=()=>{if(R&&net==='guest')R.presence({in:[r1(me2.x),r1(me2.y),me2.tp,skN]}).catch(()=>{})};
+const push=()=>{if(R&&net==='guest')R.presence({in:[r1(Math.max(28,Math.min(W-28,me2.x+me2.vx*.12))),r1(Math.max(138,Math.min(H-24,me2.y+me2.vy*.12))),me2.tp,skN]}).catch(()=>{})};
 function arrive(a,b){ // 새 장면이 되었을 때 효과와 화면 전환
  if(b.s==='lobby'){if(gs!=='lobby'){gs='lobby';lobby()}return}
  mode=b.m==='duel'?'duel':'coop';stage=mode==='duel'?0:Math.max(0,Math.min(4,b.sg|0));scenery(Math.max(0,Math.min(4,b.sg|0)));
@@ -2618,9 +2618,9 @@ function arrive(a,b){ // 새 장면이 되었을 때 효과와 화면 전환
 function place(b){pl=b.p.map((q,i)=>({i,x:num0(q[0],0,W,0),y:num0(q[1],0,H,0),f:q[2]<0?-1:1,hp:num0(q[3],0,30,0),mx:num0(q[4],0,30,5),k:[0,1,2,3].includes(q[5])?q[5]:0,down:q[6]?1:0,ch:q[7]/100,inv:q[8],rev:q[9],orb:num0(q[10],0,12,0),sp:num0(q[11],0,500,220),stun:q[12],sk:q[13],w:q[14],thr:q[15],vx:0,vy:0}))}
 function guest(d){lost+=d;const M=mate();if(M){if(Array.isArray(M.presence.nm))N=M.presence.nm.map(v=>String(v).slice(0,8));take(M.presence.g)}
  if(gs&&gs!=='lobby'&&lost>2.5){if(gs!=='lost'){gs='lost';state='pause';$('pT').textContent='다시 연결하는 중';$('pG').textContent='다른 기기의 게임 화면이 켜져 있는지 봐 주세요.';show('pause')}return true}
- const L=buf[buf.length-1];if(!L)return false;const df=L.t-.1-T;T+=Math.abs(df)>.6?df:df*.08;
+ const L=buf[buf.length-1];if(!L)return false;const df=L.t+.05-T;T+=Math.abs(df)>.6?df:df*.08;
  let i=buf.findIndex(b=>b.t>=T);if(i<0)i=buf.length-1;const b=buf[i],a=buf[i-1]||b;if(b!==cur){const o=cur;cur=b;arrive(o,b)}else if(gs==='lost')arrive(null,b);if(b.s==='lobby')return false;
- const k=b.t>a.t?Math.max(0,Math.min(1,(T-a.t)/(b.t-a.t))):1,mix=(m,o)=>{const q=m&&m.get(o.nid);return q&&hyp(q.x-o.x,q.y-o.y)<200?{x:q.x+(o.x-q.x)*k,y:q.y+(o.y-q.y)*k}:{x:o.x,y:o.y}};
+ const k=b.t>a.t&&b.s==='play'?Math.max(0,Math.min(1+Math.min(1.5,.16/(b.t-a.t)),(T-a.t)/(b.t-a.t))):1,mix=(m,o)=>{const q=m&&m.get(o.nid);return q&&hyp(q.x-o.x,q.y-o.y)<200?{x:q.x+(o.x-q.x)*k,y:q.y+(o.y-q.y)*k}:{x:o.x,y:o.y}};
  place(b);if(a.p&&a.tp===b.tp)pl.forEach((p,j)=>{p.x=a.p[j][0]+(p.x-a.p[j][0])*k;p.y=a.p[j][1]+(p.y-a.p[j][1])*k});
  const near=x=>Math.abs(pl[0].x-x)<Math.abs(pl[1].x-x)?pl[0].x:pl[1].x;
  en=[...b.E.values()].map(e=>{const c=ET[e.t],m=mix(a.E,e),z=(e.z&31)/31;return{...c,t:e.t,...m,id:e.nid,tx:near(m.x),fl:e.z>31?.1:0,mhp:1,hp:z*(c.boss?1:1+stage*.4)}});
@@ -2640,7 +2640,7 @@ function lobby(){state='lobby';demo();$('who').hidden=!!net;$('lb').hidden=!net;
 // 웹페이지용 연결: 방 번호 여섯 자리로 만난다.
 // 중계 서버를 거치므로 두 기기의 인터넷이 달라도 되고, 직접 연결(PeerJS)이 되면 더 빠른 그 길을 쓴다.
 let code='',note='';
-const RELAYS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt'];
+const RELAYS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt'],GAP=[100,45,100];
 // 중계 서버 한 곳과의 연결(MQTT 3.1.1에서 필요한 부분만)
 function relayLink(url,sub,pub,onData){let ws,up=false,dead=false,rest=new Uint8Array(0),again;const te=new TextEncoder,str=s=>{const b=te.encode(s);return[b.length>>8,b.length&255,...b]};
  const pk=(h,head,body)=>{let l=head.length+(body?body.length:0);const L=[];do{let d=l%128;l=Math.floor(l/128);if(l)d|=128;L.push(d)}while(l);const o=new Uint8Array(1+L.length+head.length+(body?body.length:0));o[0]=h;o.set(L,1);o.set(head,1+L.length);if(body)o.set(body,1+L.length+head.length);return o};
@@ -2650,12 +2650,12 @@ function relayLink(url,sub,pub,onData){let ws,up=false,dead=false,rest=new Uint8
  const go=()=>{if(dead)return;rest=new Uint8Array(0);const w=ws=new WebSocket(url,'mqtt');w.binaryType='arraybuffer';w.onopen=()=>w.send(pk(0x10,[...str('MQTT'),4,2,0,60,...str('gs'+Math.random().toString(36).slice(2,14))]));w.onmessage=e=>{if(w===ws)read(new Uint8Array(e.data))};w.onclose=()=>{if(w!==ws)return;up=false;if(!dead)again=setTimeout(go,3000)}};
  const ping=setInterval(()=>{if(up&&ws.readyState===1)ws.send(new Uint8Array([0xc0,0]))},25000);
  const me0={up:()=>up,send:b=>{if(up&&ws.readyState===1&&ws.bufferedAmount<16000)ws.send(pk(0x30,str(pub),b))},close(){dead=true;up=false;clearInterval(ping);clearTimeout(again);try{ws.close()}catch(e){}}};go();return me0}
-function peerRoom(host){let peer,conn=null,mine={},got={},gotN=-1,at=0,atP=0,atR=0,best=null,n=0,dirty=true,ready=false,once=false,tried=-1e9,dead=false,links=[],key=null;const pre='snowgoblin-',now=()=>performance.now();
+function peerRoom(host){let peer,conn=null,mine={},got={},gotN=-1,at=0,atP=0,atR=0,n=0,dirty=true,ready=false,once=false,tried=-1e9,dead=false,links=[],key=null;const pre='snowgoblin-',now=()=>performance.now();
  const myId=Math.random().toString(36).slice(2),cfg=window.__PEER||{};
  const relayUp=()=>links.some(l=>l.up()),open=()=>!!conn&&conn.open;
  // 이미 짝이 있으면 다른 기기가 끼어들지 못한다
- const hear=(m,from)=>{if(typeof m!=='string'||m.length>20000)return;let o;try{o=JSON.parse(m)}catch(e){return}if(!o||typeof o.p!=='object'||!o.p||typeof o.i!=='string'||typeof o.n!=='number')return;const t=now();if(o.i!==got.i){if(got.i&&t-at<4000)return;got={i:o.i};gotN=-1}at=t;if(from){if(best!==from&&(!best||t-atR>2500))best=from;if(best===from)atR=t}else atP=t;note='';if(o.n<=gotN)return;gotN=o.n;got={i:o.i,p:o.p,u:Date.now()}};
- const relay=async()=>{const c0=code;links.forEach(l=>l.close());links=[];best=null;key=null;if(!window.crypto||!crypto.subtle)return;
+ const hear=(m,from)=>{if(typeof m!=='string'||m.length>20000)return;let o;try{o=JSON.parse(m)}catch(e){return}if(!o||typeof o.p!=='object'||!o.p||typeof o.i!=='string'||typeof o.n!=='number')return;const t=now();if(o.i!==got.i){if(got.i&&t-at<4000)return;got={i:o.i};gotN=-1}at=t;if(from)atR=t;else atP=t;note='';if(o.n<=gotN)return;gotN=o.n;got={i:o.i,p:o.p,u:Date.now()}};
+ const relay=async()=>{const c0=code;links.forEach(l=>l.close());links=[];key=null;if(!window.crypto||!crypto.subtle)return;
   const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(c0),'PBKDF2',false,['deriveBits']),b=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:new TextEncoder().encode('goblin-snow-room-1'),iterations:100000},k,384)),q=await crypto.subtle.importKey('raw',b.slice(0,32),'AES-GCM',false,['encrypt','decrypt']);
   if(dead||c0!==code)return;key=q;const t='goblinsnow/'+[...b.slice(32)].map(v=>v.toString(16).padStart(2,'0')).join('');
   links=RELAYS.map(u=>relayLink(u,t+(host?'/g':'/h'),t+(host?'/h':'/g'),async(d,l)=>{if(d.length<29||d.length>24000)return;try{hear(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12)},q,d.slice(12))),l)}catch(e){}}))};
@@ -2669,9 +2669,9 @@ function peerRoom(host){let peer,conn=null,mine={},got={},gotN=-1,at=0,atP=0,atR
  const iv1=setInterval(()=>{const t=now();if(!host&&ready&&!open()&&t-tried>12000){tried=t;try{const c=peer.connect(pre+code,{reliable:false,serialization:'raw'});if(c)use(c)}catch(e){}}if(open()&&atP&&t-atP>7000&&t-tried>12000){try{conn.close()}catch(e){}conn=null}},500);
  let sent=0,sentR=0;const iv2=setInterval(()=>{const t=now(),direct=open()&&t-atP<1500,due=dirty||t-sent>400;
   if(open()&&due&&(conn.dataChannel?.bufferedAmount||0)<30000){dirty=false;sent=t;try{conn.send(JSON.stringify({i:myId,n:++n,p:mine}))}catch(e){}}
-  // 직접 연결이 없을 때만 중계로 보낸다. 짝을 찾기 전에는 천천히, 모든 중계 서버로
-  if(!direct&&key){const paired=t-at<4000,b=best&&best.up()&&t-atR<2500?best:null;if(t-sentR<(paired?65:700))return;sentR=t;if(!open())dirty=false;const s=new TextEncoder().encode(JSON.stringify({i:myId,n:++n,p:mine})),v=crypto.getRandomValues(new Uint8Array(12));crypto.subtle.encrypt({name:'AES-GCM',iv:v},key,s).then(c=>{const o=new Uint8Array(12+c.byteLength);o.set(v);o.set(new Uint8Array(c),12);(b?[b]:links).forEach(l=>l.send(o))}).catch(()=>{})}},33);
- return{host,code:()=>code,way:()=>open()&&now()-atP<1500?'direct':best?'relay':'',connected:()=>relayUp()||open()||(host&&ready),peers:()=>got.p&&now()-at<4000?[{sameTab:false,presence:got.p,updatedAt:got.u}]:[],presence:async p=>{mine={...mine,...p};for(const k in mine)if(mine[k]===null)delete mine[k];dirty=true},close(){dead=true;clearInterval(iv1);clearInterval(iv2);links.forEach(l=>l.close());try{peer.destroy()}catch(e){}}}}
+  // 직접 연결이 없을 때만 중계로 보낸다. 모든 중계 서버로 함께 보내고, 받는 쪽은 가장 먼저 온 것을 쓴다(늦게 온 같은 내용은 버림). 서버마다 감당하는 만큼만 보낸다(GAP, 밀리초)
+  if(!direct&&key){const pair=t-at<4000,due2=links.filter((l,i)=>l.up()&&t-(l.last||-1e9)>=(pair?GAP[i]:700));if(t-sentR<40||!due2.length)return;due2.forEach(l=>l.last=t);sentR=t;if(!open())dirty=false;const s=new TextEncoder().encode(JSON.stringify({i:myId,n:++n,p:mine})),v=crypto.getRandomValues(new Uint8Array(12));crypto.subtle.encrypt({name:'AES-GCM',iv:v},key,s).then(c=>{const o=new Uint8Array(12+c.byteLength);o.set(v);o.set(new Uint8Array(c),12);due2.forEach(l=>l.send(o))}).catch(()=>{})}},16);
+ return{host,code:()=>code,way:()=>open()&&now()-atP<1500?'direct':now()-atR<2500?'relay':'',connected:()=>relayUp()||open()||(host&&ready),peers:()=>got.p&&now()-at<4000?[{sameTab:false,presence:got.p,updatedAt:got.u}]:[],presence:async p=>{mine={...mine,...p};for(const k in mine)if(mine[k]===null)delete mine[k];dirty=true},close(){dead=true;clearInterval(iv1);clearInterval(iv2);links.forEach(l=>l.close());try{peer.destroy()}catch(e){}}}}
 function qr(){const url=(/^https?:$/.test(location.protocol)?location.href.split('#')[0]:'https://doyoung-9728.github.io/special-game/snowball/')+'#'+code,q=qrcode(0,'M');q.addData(url);q.make();const m=q.getModuleCount(),z=8,v=$('qr'),x=v.getContext('2d');v.width=v.height=(m+8)*z;x.fillStyle='#fff';x.fillRect(0,0,v.width,v.height);x.fillStyle='#000';for(let a=0;a<m;a++)for(let b=0;b<m;b++)if(q.isDark(a,b))x.fillRect((b+4)*z,(a+4)*z,z,z);$('ql').textContent=url;$('rno').textContent=code.slice(0,3)+' '+code.slice(3)}
 $('qc').onclick=async()=>{try{await navigator.clipboard.writeText($('ql').textContent);$('qc').textContent='복사했어요!'}catch(e){$('qc').textContent='주소를 길게 눌러 복사해 주세요'}setTimeout(()=>$('qc').textContent='링크 복사',2000)};
 addEventListener('pointerdown',wake);
