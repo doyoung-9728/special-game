@@ -227,7 +227,7 @@
     reset(); st = 'menu'; paused = false; hide(); hud.hidden = pad.hidden = true; screen.className = 'on'; Sound.level(.25);
     screen.replaceChildren(h('div.panel.menu', 0, h('h1', 0, '다온이의 글빛 질주'), h('p', 0, '하늘다람쥐 다온이와 달리며 국어 문제를 풀고, 친구들과 마음을 나눠요.'),
       opts('level', '시작 단계', [['1', LEVELS[1]], ['2', LEVELS[2]], ['3', LEVELS[3]]]), opts('adapt', '단계 바꾸기', [['on', '맞히는 대로 자동 조절'], ['off', '고른 단계만']]), opts('len', '길이', [['short', '짧게'], ['long', '길게']]),
-      h('button.btn.main.start', { on: begin }, '달리기 시작'), h('details', 0, h('summary', 0, '조작 방법'), keys()), h('details', 0, h('summary', 0, '빠르기, 글자, 소리, 그래픽 설정'), comfort()),
+      h('button.btn.main.start', { on: begin }, '달리기 시작'), h('a.btn.other', { href: 'snowball/index.html' }, '다른 게임: 도깨비 눈싸움'), h('details', 0, h('summary', 0, '조작 방법'), keys()), h('details', 0, h('summary', 0, '빠르기, 글자, 소리, 그래픽 설정'), comfort()),
       h('p.note', 0, '이름을 묻지 않고, 결과를 저장하거나 보내지 않아요.')));
     primary = begin;
   }
@@ -240,7 +240,7 @@
 
   /* ---------- 조작 ---------- */
   addEventListener('keydown', e => {
-    if (e.ctrlKey || e.altKey || e.metaKey) return; const k = e.key, f = document.activeElement, onCtl = f && f !== document.body && /^(BUTTON|INPUT|SUMMARY)$/.test(f.tagName);
+    if (e.ctrlKey || e.altKey || e.metaKey) return; const k = e.key, f = document.activeElement, onCtl = f && f !== document.body && /^(A|BUTTON|INPUT|SUMMARY)$/.test(f.tagName);
     if (k === 'p' || k === 'P' || k === 'ㅔ' || k === 'Escape') { if (!e.repeat) pause(!paused); return; }
     if (screen.classList.contains('on')) { if (k === 'Enter' && !e.repeat && !onCtl) { if (paused) pause(false); else if (st === 'menu') begin(); } return; }
     if ((k === 'Enter' || k === ' ') && onCtl) return;
