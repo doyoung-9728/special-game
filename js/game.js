@@ -227,7 +227,7 @@
     reset(); st = 'menu'; paused = false; hide(); hud.hidden = pad.hidden = true; screen.className = 'on'; Sound.level(.25);
     screen.replaceChildren(h('div.panel.menu', 0, h('h1', 0, '다온이의 글빛 질주'), h('p', 0, '하늘다람쥐 다온이와 달리며 국어 문제를 풀고, 친구들과 마음을 나눠요.'),
       opts('level', '시작 단계', [['1', LEVELS[1]], ['2', LEVELS[2]], ['3', LEVELS[3]]]), opts('adapt', '단계 바꾸기', [['on', '맞히는 대로 자동 조절'], ['off', '고른 단계만']]), opts('len', '길이', [['short', '짧게'], ['long', '길게']]),
-      h('button.btn.main.start', { on: begin }, '달리기 시작'), h('a.btn.other', { href: 'snowball/index.html' }, '다른 게임: 도깨비 눈싸움'), h('a.btn.other', { href: 'quiz/index.html' }, '다른 게임: 말그림 퀴즈'), h('a.btn.other', { href: 'year/index.html' }, '한 해 마무리: 마지막 등불'), h('details', 0, h('summary', 0, '조작 방법'), keys()), h('details', 0, h('summary', 0, '빠르기, 글자, 소리, 그래픽 설정'), comfort()),
+      h('button.btn.main.start', { on: begin }, '달리기 시작'), h('a.btn.other', { href: 'sky/index.html' }, '새 게임: 하늘섬의 마지막 비행'), h('a.btn.other', { href: 'snowball/index.html' }, '다른 게임: 도깨비 눈싸움'), h('a.btn.other', { href: 'quiz/index.html' }, '다른 게임: 말그림 퀴즈'), h('a.btn.other', { href: 'year/index.html' }, '한 해 마무리: 마지막 등불'), h('details', 0, h('summary', 0, '조작 방법'), keys()), h('details', 0, h('summary', 0, '빠르기, 글자, 소리, 그래픽 설정'), comfort()),
       h('p.note', 0, '이름을 묻지 않고, 결과를 저장하거나 보내지 않아요.')));
     primary = begin;
   }
