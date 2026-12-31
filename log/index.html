@@ -13,11 +13,11 @@ input, button { font: inherit; padding: .6em .8em; border-radius: 9px; border: 1
 </style>
 </head>
 <body>
-<form id="f"><h1>12월의 기록자</h1><p>선생님이 알려 준 암호를 넣어 주세요.</p><input id="p" aria-label="암호" placeholder="암호" autocomplete="off" autocapitalize="none" spellcheck="false"><button id="b">들어가기</button><p id="m" role="status"></p></form>
+<form id="f"><h1>12월의 기록자</h1><p>선생님이 알려 준 암호를 넣어 주세요.</p><input id="p" aria-label="암호" placeholder="암호" inputmode="numeric" autocomplete="off" autocapitalize="none" spellcheck="false"><button id="b">들어가기</button><p id="m" role="status"></p></form>
 <script>
 /* 내용은 암호로 잠겨 있다. 암호를 넣으면 이 기기 안에서만 풀린다 */
 (function () {
-  var $ = function (i) { return document.getElementById(i); }, KEY = 'log-pass', data = null;
+  var $ = function (i) { return document.getElementById(i); }, KEY = 'log-pass', data = null, lk = (/^#k=([a-z0-9]{16,40})$/.exec(location.hash) || [])[1] || '';
   var say = function (t) { $('m').textContent = t; };
   async function get() { if (data) return data; var r = await fetch('data.bin'); if (!r.ok) throw 'net'; var n = +r.headers.get('content-length') || 0, a = [], l = 0, rd = r.body && r.body.getReader && r.body.getReader(); if (!rd) return data = await r.arrayBuffer(); for (;;) { var c = await rd.read(); if (c.done) break; a.push(c.value); l += c.value.length; say('불러오는 중… ' + (n ? Math.min(99, l / n * 100 | 0) + '%' : (l / 1048576).toFixed(1) + 'MB')); } return data = await new Blob(a).arrayBuffer(); }
   async function open(pw) {
@@ -30,8 +30,8 @@ input, button { font: inherit; padding: .6em .8em; border-radius: 9px; border: 1
     try { sessionStorage.setItem(KEY, pw); } catch (e) { }
     document.open(); document.write(t); document.close();
   }
-  $('f').onsubmit = function (e) { e.preventDefault(); var v = $('p').value.trim().toLowerCase(); if (v) open(v); };
-  var s = null; try { s = sessionStorage.getItem(KEY); } catch (e) { } if (s) open(s); else $('p').focus();
+  $('f').onsubmit = function (e) { e.preventDefault(); var v = $('p').value.replace(/\s/g, ''); if (!lk) { say('받은 링크 전체를 눌러서 다시 들어와 주세요. 주소 끝부분이 빠졌어요.'); return; } if (v) open(lk + v); };
+  var s = null; try { s = sessionStorage.getItem(KEY); } catch (e) { } if (s) open(s); else if (!lk) say('받은 링크 전체를 눌러서 들어와 주세요.'); else $('p').focus(); addEventListener('hashchange', function () { location.reload(); });
 })();
 </script>
 </body>
